@@ -25,7 +25,7 @@ footer{background:#172337;color:#fff;padding:34px 4%;display:grid;grid-template-
 .cartitem{display:flex;justify-content:space-between;border-bottom:1px solid #eee;padding:12px 0}.checkout{width:100%;background:#feee00;border:0;padding:14px;border-radius:9px;font-weight:900;cursor:pointer}
 @media(max-width:760px){.wrap{grid-template-columns:1fr}aside{display:none}.search{display:none}.hero h1{font-size:26px}}
 </style></head><body>
-<header><div class="logo">bag<span>store</span></div><div class="search">What are you looking for?</div><div class="hbtn">العربية</div><div class="hbtn">Sign In</div><div class="hbtn" onclick="toggleCart()">Cart (<span id="count">0</span>)</div></header>
+<header><div class="logo">bag<span>store</span></div><div class="search">What are you looking for?</div><div class="hbtn" id="langbtn" onclick="toggleLang()">العربية</div><div class="hbtn">Sign In</div><div class="hbtn" onclick="toggleCart()">Cart (<span id="count">0</span>)</div></header>
 <nav><span>Electronics</span><span>Beauty</span><span>Home</span><span>Women's Fashion</span><span>Men's Fashion</span><span>Mom & Baby</span><span>Sports</span><span>Sale</span></nav>
 <section class="hero"><div><h1>Women's Handbags</h1><p>Up to 70% off top styles • Free delivery in UAE on orders AED 100+</p></div><div style="font-size:64px">👜</div></section>
 <div class="wrap"><aside>
@@ -51,4 +51,9 @@ function add(id){cart.push(products[id]);update()}
 function update(){document.getElementById('count').textContent=cart.length;document.getElementById('items').innerHTML=cart.map(p=>`<div class="cartitem"><span>${p.name}</span><b>AED ${p.price}</b></div>`).join('')||'<p>Cart is empty.</p>';document.getElementById('sum').textContent='Total: AED '+cart.reduce((a,p)=>a+p.price,0)}
 function toggleCart(){document.getElementById('drawer').classList.toggle('open')}
 render();update();
+let ar=false;const dict={"What are you looking for?":"ما الذي تبحث عنه؟","Sign In":"تسجيل الدخول","Cart":"عربة التسوق","Electronics":"إلكترونيات","Beauty":"الجمال","Home":"المنزل","Women's Fashion":"أزياء نسائية","Men's Fashion":"أزياء رجالية","Mom & Baby":"الأم والطفل","Sports":"رياضة","Sale":"تخفيضات","Women's Handbags":"حقائب نسائية","Up to 70% off top styles • Free delivery in UAE on orders AED 100+":"خصم حتى 70% • توصيل مجاني في الإمارات للطلبات فوق 100 درهم","Category":"الفئة","Handbags":"حقائب يد","Tote Bags":"حقائب كبيرة","Crossbody":"حقائب كروس","Clutches":"حقائب سهرة","Brand":"العلامة التجارية","Price":"السعر","All":"الكل","Under AED 100":"أقل من 100 درهم","Under AED 200":"أقل من 200 درهم","Rating":"التقييم","4.5 & above":"4.5 فأكثر","Add to Cart":"أضف إلى العربة","Your Cart":"عربة التسوق الخاصة بك","Checkout":"إتمام الشراء","results for Women's Handbags":"نتيجة لحقائب نسائية","Sort: Popularity":"الترتيب: الأكثر شعبية","Price: Low to High":"السعر: من الأقل","Price: High to Low":"السعر: من الأعلى"};
+function toggleLang(){ar=!ar;document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';document.getElementById('langbtn').textContent=ar?'English':'العربية';
+document.querySelectorAll('body *').forEach(e=>{if(e.children.length===0&&e.textContent.trim()){let t=e.textContent.trim();if(ar&&dict[t]){e.dataset.en=t;e.textContent=dict[t]}else if(!ar&&e.dataset.en){e.textContent=e.dataset.en}}});
+let tot=document.getElementById('total');tot.textContent=ar?tot.textContent.replace("results for Women's Handbags",dict["results for Women's Handbags"]):tot.textContent.replace(dict["results for Women's Handbags"],"results for Women's Handbags");}
+
 </script></body></html>
