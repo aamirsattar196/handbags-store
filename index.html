@@ -50,7 +50,7 @@ function render(){let max=+document.querySelector('input[name=price]:checked').v
 let s=document.getElementById('sort').value;list.sort((a,b)=>s=='low'?a.price-b.price:s=='high'?b.price-a.price:s=='rate'?b.rating-a.rating:b.reviews-a.reviews);
 document.getElementById('total').textContent=list.length+" results for Women's Handbags & Heels";
 document.getElementById('grid').innerHTML=list.map(p=>`<article class="card"><span class="off">${Math.round((1-p.price/p.old)*100)}% OFF</span><img src="${p.img}" alt="${p.name}" onerror="this.src='https://placehold.co/700x700/ffeef5/333?text=Handbag'"><div class="info"><div class="brand">${p.brand}</div><div class="name">${p.name}</div><span class="price">AED ${p.price}</span><span class="old">AED ${p.old}</span><div class="rate">★ ${p.rating} (${p.reviews})</div><span class="express">express</span><button class="add" onclick="add(${p.id})">Add to Cart</button></div></article>`).join('')||'<p>No products found.</p>'}
-function add(id){cart.push(products[id]);update()}
+function add(id){let p=products.find(x=>x.id===id);cart.push(p);update();document.getElementById('drawer').classList.add('open')}
 function update(){document.getElementById('count').textContent=cart.length;document.getElementById('items').innerHTML=cart.map(p=>`<div class="cartitem"><span>${p.name}</span><b>AED ${p.price}</b></div>`).join('')||'<p>Cart is empty.</p>';document.getElementById('sum').textContent='Total: AED '+cart.reduce((a,p)=>a+p.price,0)}
 function toggleCart(){document.getElementById('drawer').classList.toggle('open')}
 render();update();
