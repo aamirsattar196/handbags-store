@@ -52,6 +52,7 @@ products.unshift({id:252,name:"Monogram Pointed Heel Pumps — Sizes 36-41",bran
 products.unshift({id:253,name:"Zipper Tote Bag — 45 cm",brand:"Bag & Heel",price:99,old:99,rating:0,reviews:0,img:"images/bag1.jpg",type:"handbags",detail:"Zipper type • With box"});
 products.unshift({id:254,name:"3-in-1 Bag Set — Pattern Canvas",brand:"Bag & Heel",price:110,old:110,rating:0,reviews:0,img:"images/bag1.jpg",type:"handbags",detail:"Gold hardware • Long belt strap • Big 27×11×20.5 cm • Small 20×6×13 cm • Wallet 18×10 cm"});
 products.unshift({id:255,name:"Sando Hobo Shoulder Tote Bag — 29 cm",brand:"Bag & Heel",price:99,old:99,rating:0,reviews:0,img:"images/bag1.jpg",type:"handbags",detail:"Pattern canvas leather • With zipper pouch"});
+products.unshift({id:256,name:"Crystal Slingback Pointed Heels — Sizes 36-41",brand:"Bag & Heel",price:129,old:129,rating:0,reviews:0,img:"images/bag1.jpg",type:"heels",detail:"High quality • With box & paper bag"});
 let currentCat='';function setCat(c){const rev={'أزياء نسائية':"Women's Fashion",'أزياء رجالية':"Men's Fashion",'إلكترونيات':'Electronics','الجمال':'Beauty','المنزل':'Home','كعب':'Heels','الأم والطفل':'Mom & Baby','رياضة':'Sports','تخفيضات':'Sale'};c=rev[c]||c;currentCat=(currentCat===c?'':c);render()}
 let cart=[];
 document.getElementById('brands').innerHTML=[...new Set(brands)].map(b=>`<label><input type="checkbox" class="brandf" value="${b}" onchange="render()"> ${b}</label>`).join('');
